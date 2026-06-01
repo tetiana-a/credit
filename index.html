@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фінансовий Портфель</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --surface: #030303;       /* Глибокий чорний */
+            --glass: rgba(20, 20, 20, 0.6);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: #888888;
+            
+            /* Нова кольорова гама */
+            --accent-gold: #D4AF37;   /* Шампанське золото */
+            --accent-glow: #F8E79A;   /* Світле золото для підсвічування */
+            --chart-1: #D4AF37;       /* Золото (основна частина) */
+            --chart-2: #555555;       /* Сірий */
+            --chart-3: #333333;       /* Темний антрацит */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--surface);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+        }
+
+        /* --- Фонові анімації --- */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+            animation: floatOrb 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Величезна золота сфера */
+        .orb-gold {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            top: -30%;
+            right: -20%;
+            animation-duration: 30s;
+        }
+        /* Темно-синя сфера для контрасту */
+        .orb-blue {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(20, 30, 48, 0.8) 0%, transparent 70%);
+            bottom: -20%;
+            left: -10%;
+            animation-duration: 35s;
+        }
+        
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, -40px) scale(1.05); }
+        }
+
+        /* --- Головна картка --- */
+        .portfolio-card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            padding: 50px;
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            box-shadow: 
+                0 50px 100px rgba(0,0,0,0.8),
+                0 0 0 1px rgba(212, 175, 55, 0.1) inset; /* Тонка золота внутрішня рамка */
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
+        }
+
+        /* --- Хедер --- */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+        .logo-text { 
+            font-family: 'Syne', sans-serif; 
+            font-weight: 700; 
+            font-size: 1.2rem; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            color: var(--accent-gold); /* Логотип золотом */
+        }
+
+        /* --- Grid Layout --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        /* --- Ліва колонка: Схема --- */
+        .scheme-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+            color: #fff;
+        }
+        
+        /* Кругова діаграма */
+        .donut-chart {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 40px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--chart-1) 0% 94.8%, 
+                var(--chart-2) 94.8% 98.9%, 
+                var(--chart-3) 98.9% 100%
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotateChart 30s linear infinite;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.15); /* Золоте світло */
+        }
+        
+        @keyframes rotateChart {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .donut-inner {
+            width: 200px;
+            height: 200px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            animation: rotateChart 30s linear infinite reverse;
+        }
+        
+        .donut-inner .value { font-size: 1.8rem; font-weight: 600; color: var(--accent-gold); }
+        .donut-inner .label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+        /* Легенда */
+        .chart-legend { display: flex; flex-direction: column; gap: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 15px; font-size: 0.9rem; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-1 { background: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); }
+        .dot-2 { background: #555; }
+        .dot-3 { background: #333; border: 1px solid #444; }
+
+        /* --- Права колонка: Таблиця --- */
+        .table-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+
+        th {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 400;
+        }
+
+        td {
+            padding: 20px 25px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            color: #ddd;
+            transition: background 0.3s;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        
+        tbody tr:hover td {
+            background: rgba(212, 175, 55, 0.05); /* Золота підсвітка рядка */
+            color: #fff;
+        }
+
+        .cell-value { font-weight: 500; font-family: 'Syne', sans-serif; color: #fff; }
+        .cell-sub { font-size: 0.75rem; color: #555; margin-top: 4px; }
+        .cell-perc { color: var(--text-dim); font-size: 0.85rem; }
+
+        /* --- Футер --- */
+        .footer-stats {
+            grid-column: 1 / -1;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .usd-price { font-size: 1.4rem; color: var(--accent-gold); font-weight: 300; }
+        .usd-price span { color: var(--text-dim); font-size: 0.8rem; margin-left: 10px; }
+
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; gap: 40px; }
+            .portfolio-card { padding: 30px; border-radius: 30px; }
+            .donut-chart { width: 220px; height: 220px; }
+            .donut-inner { width: 150px; height: 150px; }
+            .scheme-section { text-align: center; }
+            .chart-legend { align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer">
+        <div class="orb orb-gold"></div>
+        <div class="orb orb-blue"></div>
+    </div>
+
+    <div class="portfolio-card" id="tiltCard">
+        <div class="top-header">
+            <div class="logo-text">Матриця Боргу</div>
+            <!-- Текст видалено -->
+        </div>
+
+        <div class="content-grid">
+            
+            <!-- Ліва частина: Візуалізація -->
+            <div class="scheme-section">
+                <h2>Структура<br>& Пропорції</h2>
+                
+                <div class="donut-chart">
+                    <div class="donut-inner">
+                        <span class="value">2 004 000 Kč</span>
+                        <span class="label">Загальний Обсяг</span>
+                    </div>
+                </div>
+
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="dot dot-1"></div>
+                        <span>Екзекуції та Кредити (94.8%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="dot dot-2"></div>
+                        <span>Борг людям (4.1%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="dot dot-3"></div>
+                        <span>Міжнародний Борг (1.1%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Права частина: Таблиця -->
+            <div class="table-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Категорія</th>
+                            <th>Сума (CZK)</th>
+                            <th>Частка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                Екзекуції та Кредити
+                                <div class="cell-sub">Банки та Держава</div>
+                            </td>
+                            <td class="cell-value">1 900 000 Kč</td>
+                            <td class="cell-perc">94.8%</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Приватні Борги
+                                <div class="cell-sub">Фізичні особи</div>
+                            </td>
+                            <td class="cell-value">82 000 Kč</td>
+                            <td class="cell-perc">4.1%</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Міжнародний Борг
+                                <div class="cell-sub">≈ 40 000 грн</div>
+                            </td>
+                            <td class="cell-value">22 000 Kč</td>
+                            <td class="cell-perc">1.1%</td>
+                        </tr>
+                        <tr style="background: rgba(212, 175, 55, 0.05); border-top: 1px solid var(--border);">
+                            <td style="font-weight: 600; color: var(--accent-gold);">Максимальна Оцінка</td>
+                            <td style="font-weight: 600; color: #fff;">2 004 000 Kč</td>
+                            <td style="color: #fff;">100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="footer-stats">
+            <div class="usd-price">
+                $95,000 <span>Еквівалент USD</span>
+            </div>
+            <div style="font-size: 0.7rem; color: #444; text-align: right;">
+                Профіль ризику: Високий<br>
+                Статус: Активний реєстр
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- 3D Tilt Animation --- */
+        const card = document.getElementById('tiltCard');
+        
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const xCenter = rect.width / 2;
+            const yCenter = rect.height / 2;
+            
+            const rotateX = ((y - yCenter) / yCenter) * -5; 
+            const rotateY = ((x - xCenter) / xCenter) * 5;
+            
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+    </script>
+</body>
+</html>
